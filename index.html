@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>untuk ovan ku cinta kuuu~ ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;600&family=Sacramento&display=swap');
+        .font-romantis { font-family: 'Sacramento', cursive; }
+        .font-utama { font-family: 'Poppins', sans-serif; }
+        
+        /* Animasi Love Berdetak */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.15); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.15); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        .animate-heart {
+            animation: heartbeat 1.4s infinite;
+        }
+
+        /* Efek Transisi Gelap ke Terang */
+        .fade-to-bright {
+            animation: brightUp 2.5s forwards;
+        }
+        @keyframes brightUp {
+            0% { background-color: #111827; }
+            100% { background-color: #fff1f2; }
+        }
+    </style>
+</head>
+<body id="main-body" class="bg-rose-50 font-utama min-h-screen flex flex-col items-center justify-center p-4 select-none overflow-hidden">
+
+    <!-- Audio Element untuk lagu Akad -->
+    <audio id="bg-music" src="akad.mp3" loop></audio>
+
+    <!-- ================= HALAMAN 1: PERTANYAAN ================= -->
+    <div id="halaman-1" class="bg-white p-6 rounded-3xl shadow-xl max-w-[90%] w-full text-center border border-rose-100 relative z-10">
+        
+        <!-- Foto Kucing Mata Berkaca-kaca -->
+        <div class="w-32 h-32 mx-auto mb-6 rounded-2xl overflow-hidden shadow-md">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500" 
+                 alt="Kucing Imut" 
+                 class="w-full h-full object-cover">
+        </div>
+
+        <!-- Pertanyaan -->
+        <h2 class="text-lg font-semibold text-gray-700 mb-6 px-2">kamuuu cayangg acuuu nggak? 🥺</h2>
+
+        <!-- Area Tempat Tombol Duduk -->
+        <div id="container-tombol" class="flex items-center justify-center gap-4 min-h-[160px] w-full relative">
+            
+            <!-- Tombol IYAH WARNA HIJAU -->
+            <button id="btn-iyah" onclick="pindahHalaman()" 
+                    class="w-28 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 rounded-full shadow-md transition-all duration-200 z-30 cursor-pointer text-center text-sm">
+                Iyahhh! 🥰
+            </button>
+
+            <!-- Tombol GAK WARNA MERAH -->
+            <button id="btn-gak" onmouseover="kabur()" ontouchstart="kabur(event)" onclick="kabur(event)" 
+                    class="w-28 bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 rounded-full shadow-md transition-all duration-100 ease-out cursor-pointer text-center text-sm z-20">
+                Nggak 😜
+            </button>
+            
+        </div>
+    </div>
+
+
+    <!-- ================= HALAMAN 2: PUISI ROMANTIS & LOVE ================= -->
+    <div id="halaman-2" class="hidden flex flex-col items-center justify-center text-center max-w-[95%] px-2 opacity-0 transition-opacity duration-1000">
+        
+        <!-- Background Love Berdetak -->
+        <div class="text-rose-500 text-7xl mb-4 animate-heart drop-shadow-lg">
+            ❤️
+        </div>
+
+        <!-- Judul Puisi -->
+        <h1 class="text-4xl font-romantis text-rose-600 font-bold mb-4">untuk orang yang tercinta,</h1>
+        
+        <!-- Isi Puisi Romantis -->
+        <div class="bg-white/80 backdrop-blur-sm p-5 rounded-2xl shadow-xl border border-rose-100 text-gray-700 space-y-3 text-sm italic leading-relaxed max-w-md">
+            <p>"Bagiku, keindahan dunia ini terasa biasa saja sejak aku menatap matamu. Di sana, aku menemukan dunia baru yang jauh lebih indah, penuh dengan kehangatan yang menenangkan hatiku."</p>
+            
+            <p>"Senyumanmu adalah hal terfavoritku, sebuah melodi sunyi yang selalu berhasil menghapus segala lelahku. Kamu adalah definisi dari rasa syukur yang selalu kupanjatkan setiap hari."</p>
+            
+            <p>"Rasa cintaku ke kamu itu luas, sebesar semesta, dan sedalam samudera yang tak berujung. Makasih ya sayang, udah hadir dan memberi warna paling indah di hidupku."</p>
+            
+            <p class="font-semibold text-rose-500 font-romantis text-3xl not-italic mt-4 pt-1">akuuuu cintaaa bangeettt sama kamuu suerrr 💖</p>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPT LOGIC ================= -->
+    <script>
+        let ukuranIyah = 14; 
+        let pertamaKaliMabur = true;
+        const music = document.getElementById('bg-music');
+
+        function kabur(e) {
+            // Biar gak ganggu klik tombol lain di HP
+            if(e) e.preventDefault(); 
+
+            const btnGak = document.getElementById('btn-gak');
+            const btnIyah = document.getElementById('btn-iyah');
+            
+            if (pertamaKaliMabur) {
+                btnGak.style.position = 'absolute';
+                pertamaKaliMabur = false;
+            }
+            
+            // Batas acak biar tombol Gak gak lari keluar card/layar kejauhan
+            const x = Math.random() * (window.innerWidth - 120) - (window.innerWidth / 2 - 60);
+            const y = Math.random() * (window.innerHeight - 150) - (window.innerHeight / 2 - 75);
+            
+            btnGak.style.left = `${x}px`;
+            btnGak.style.top = `${y}px`;
+
+            // Besarkan tombol Iyah secara wajar di HP
+            if (ukuranIyah < 30) {
+                ukuranIyah += 4; 
+                btnIyah.style.fontSize = `${ukuranIyah}px`;
+                btnIyah.style.width = `${112 + (ukuranIyah * 3.5)}px`; 
+                btnIyah.style.padding = `${ukuranIyah/2}px 0px`;
+            }
+        }
+
+        function pindahHalaman() {
+            const h1 = document.getElementById('halaman-1');
+            const h2 = document.getElementById('halaman-2');
+            const body = document.getElementById('main-body');
+
+            // Play musik Akad
+            music.play().catch(error => console.log("Musik jalan setelah interaksi:", error));
+
+            h1.classList.add('hidden');
+            body.style.backgroundColor = '#111827'; 
+            h2.classList.remove('hidden');
+
+            setTimeout(() => {
+                body.classList.add('fade-to-bright');
+                h2.classList.remove('opacity-0');
+                h2.classList.add('opacity-100');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
